@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Urban Kicks RD | Tenis y Ropa Urbana en Santo Domingo</title>
+  <meta name="description" content="Urban Kicks RD: tenis, ropa urbana y accesorios en Santo Domingo. Envíos a todo el país. Pide por WhatsApp." />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 1px 2px rgba(0,0,0,.04), 0 8px 24px -8px rgba(0,0,0,.08)',
+          },
+          keyframes: {
+            shake: { '0%,100%': { transform: 'translateX(0)' }, '25%': { transform: 'translateX(-4px)' }, '75%': { transform: 'translateX(4px)' } },
+            pop: { '0%': { transform: 'scale(1)' }, '50%': { transform: 'scale(1.35)' }, '100%': { transform: 'scale(1)' } },
+          },
+          animation: { shake: 'shake .3s ease-in-out 2', pop: 'pop .35s ease-out' },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+    body { font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .drawer { transition: transform .35s cubic-bezier(.32,.72,0,1); }
+    .overlay { transition: opacity .3s ease; }
+    .pb-safe { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+    .card-img { transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+    .group:hover .card-img { transform: scale(1.05); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+
+<body class="bg-neutral-50 text-neutral-900 antialiased">
+
+  <!-- ===================== HEADER ===================== -->
+  <header style="padding-top:env(safe-area-inset-top,0px)" class="fixed inset-x-0 top-0 z-40 bg-white/90 backdrop-blur-md border-b border-neutral-200/70">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="flex h-16 items-center gap-3 sm:gap-6">
+        <!-- Logo -->
+        <a href="#inicio" class="flex shrink-0 items-center gap-2" aria-label="Urban Kicks RD - Inicio">
+          <span class="grid h-9 w-9 place-items-center rounded-xl bg-neutral-900 text-white">
+            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 16.5c0-1 .6-1.8 1.5-2.1L9 12l2.5-4.5c.3-.5 1-.6 1.4-.2L15 9.5l4.6 2.1c1.5.7 2.4 2.2 2.4 3.8V17a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-.5Z"/>
+              <path d="M2 18h20" />
+            </svg>
+          </span>
+          <span class="font-display text-lg font-bold leading-none tracking-tight">
+            URBAN KICKS<span class="text-emerald-600"> RD</span>
+          </span>
+        </a>
+
+        <!-- Search (desktop) -->
+        <div class="relative hidden flex-1 md:block">
+          <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="searchDesktop" type="search" placeholder="Buscar tenis, hoodies, gorras..." autocomplete="off"
+            class="search-input w-full rounded-full border border-neutral-200 bg-neutral-100/70 py-2.5 pl-10 pr-4 text-sm outline-none transition placeholder:text-neutral-400 focus:border-neutral-900 focus:bg-white focus:ring-4 focus:ring-neutral-900/5" />
+        </div>
+
+        <div class="ml-auto flex items-center gap-2">
+          <a href="#catalogo" class="hidden text-sm font-semibold text-neutral-600 hover:text-neutral-900 lg:inline">Catálogo</a>
+          <a href="#contacto" class="hidden px-3 text-sm font-semibold text-neutral-600 hover:text-neutral-900 lg:inline">Contacto</a>
+          <!-- Cart button -->
+          <button id="cartBtn" type="button" aria-label="Abrir carrito"
+            class="relative grid h-11 w-11 place-items-center rounded-full bg-neutral-900 text-white transition hover:bg-neutral-700 active:scale-95">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
+            </svg>
+            <span id="cartCount" class="absolute -right-1 -top-1 hidden min-w-[1.25rem] rounded-full bg-emerald-500 px-1.5 py-0.5 text-center text-[11px] font-bold leading-4 text-white ring-2 ring-white">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search (mobile) -->
+      <div class="relative pb-3 md:hidden">
+        <svg class="pointer-events-none absolute left-3.5 top-[1.15rem] h-4 w-4 -translate-y-1/2 text-neutral-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="searchMobile" type="search" placeholder="Buscar tenis, hoodies, gorras..." autocomplete="off"
+          class="search-input w-full rounded-full border border-neutral-200 bg-neutral-100/70 py-2.5 pl-10 pr-4 text-base outline-none transition placeholder:text-neutral-400 focus:border-neutral-900 focus:bg-white" />
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio" class="pt-[7.75rem] md:pt-16">
+
+    <!-- ===================== HERO ===================== -->
+    <section class="px-4 pt-4 sm:px-6 md:pt-8">
+      <div class="relative mx-auto max-w-7xl overflow-hidden rounded-3xl bg-neutral-900">
+        <img
+          src="https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=1600&q=80"
+          alt="Tenis urbanos sobre fondo oscuro"
+          class="absolute inset-0 h-full w-full object-cover opacity-60"
+          onerror="this.style.display='none'" />
+        <div class="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/60 to-neutral-950/10 md:bg-gradient-to-r md:from-neutral-950 md:via-neutral-950/70 md:to-transparent"></div>
+
+        <div class="relative flex min-h-[460px] flex-col justify-end p-6 sm:p-10 md:min-h-[520px] md:max-w-2xl md:justify-center lg:p-14">
+          <span class="mb-4 inline-flex w-fit items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs font-semibold text-white ring-1 ring-white/20 backdrop-blur">
+            <span class="relative flex h-2 w-2"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span></span>
+            Nueva colección disponible
+          </span>
+          <h1 class="font-display text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
+            Tu estilo empieza<br />por los <span class="text-emerald-400">pies.</span>
+          </h1>
+          <p class="mt-4 max-w-md text-base text-neutral-300 sm:text-lg">
+            Tenis originales, hoodies y accesorios urbanos. Lo más fresh de la calle, directo a tu puerta.
+          </p>
+
+          <div class="mt-6 grid gap-2.5 text-sm text-neutral-200 sm:grid-cols-2 sm:gap-3">
+            <div class="flex items-center gap-2.5 rounded-2xl bg-white/5 px-3.5 py-2.5 ring-1 ring-white/10 backdrop-blur">
+              <svg class="h-5 w-5 shrink-0 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+              <span><strong class="font-semibold text-white">Santo Domingo, RD</strong><br class="sm:hidden"/><span class="text-neutral-300"> · Envíos a todo el país</span></span>
+            </div>
+            <div class="flex items-center gap-2.5 rounded-2xl bg-white/5 px-3.5 py-2.5 ring-1 ring-white/10 backdrop-blur">
+              <svg class="h-5 w-5 shrink-0 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <span><strong class="font-semibold text-white">Lun – Sáb: 9:00 AM – 7:00 PM</strong><br/><span class="text-neutral-300">Dom: 10:00 AM – 3:00 PM</span></span>
+            </div>
+          </div>
+
+          <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+            <a href="#catalogo" class="inline-flex items-center justify-center gap-2 rounded-full bg-emerald-500 px-7 py-3.5 text-base font-bold text-white shadow-lg shadow-emerald-500/30 transition hover:bg-emerald-400 active:scale-[.98]">
+              Ver Catálogo
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a id="heroWhatsapp" href="#" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 rounded-full bg-white/10 px-7 py-3.5 text-base font-semibold text-white ring-1 ring-white/25 backdrop-blur transition hover:bg-white/20">
+              Escríbenos
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== BENEFITS ===================== -->
+    <section class="px-4 pt-6 sm:px-6">
+      <div class="no-scrollbar mx-auto flex max-w-7xl gap-3 overflow-x-auto md:grid md:grid-cols-3">
+        <div class="flex min-w-[240px] items-center gap-3 rounded-2xl bg-white p-4 shadow-soft ring-1 ring-neutral-200/60">
+          <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-emerald-50 text-emerald-600">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>
+          </span>
+          <div><p class="text-sm font-bold">Envíos a todo RD</p><p class="text-xs text-neutral-500">Entrega de 24 a 72 horas</p></div>
+        </div>
+        <div class="flex min-w-[240px] items-center gap-3 rounded-2xl bg-white p-4 shadow-soft ring-1 ring-neutral-200/60">
+          <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-emerald-50 text-emerald-600">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          </span>
+          <div><p class="text-sm font-bold">100% Originales</p><p class="text-xs text-neutral-500">Garantía de autenticidad</p></div>
+        </div>
+        <div class="flex min-w-[240px] items-center gap-3 rounded-2xl bg-white p-4 shadow-soft ring-1 ring-neutral-200/60">
+          <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-emerald-50 text-emerald-600">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+          </span>
+          <div><p class="text-sm font-bold">Paga como prefieras</p><p class="text-xs text-neutral-500">Transferencia, tarjeta o contra entrega</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CATALOG ===================== -->
+    <section id="catalogo" class="scroll-mt-32 px-4 pb-16 pt-12 sm:px-6 md:scroll-mt-20">
+      <div class="mx-auto max-w-7xl">
+        <div class="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[.18em] text-emerald-600">Catálogo</p>
+            <h2 class="font-display text-3xl font-bold tracking-tight sm:text-4xl">Lo más hot ahora</h2>
+          </div>
+          <p id="resultsCount" class="text-sm text-neutral-500" aria-live="polite"></p>
+        </div>
+
+        <!-- Category filters -->
+        <div id="filters" class="no-scrollbar -mx-4 mt-5 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0" role="tablist" aria-label="Filtrar por categoría"></div>
+
+        <!-- Product grid -->
+        <div id="productGrid" class="mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4"></div>
+
+        <!-- Empty state -->
+        <div id="emptyState" class="mt-10 hidden flex-col items-center rounded-3xl border border-dashed border-neutral-300 bg-white px-6 py-14 text-center">
+          <span class="grid h-14 w-14 place-items-center rounded-2xl bg-neutral-100 text-neutral-400">
+            <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </span>
+          <p class="mt-4 font-display text-lg font-bold">No encontramos resultados</p>
+          <p class="mt-1 max-w-xs text-sm text-neutral-500">Prueba con otra palabra o escríbenos por WhatsApp, ¡quizás lo tenemos en almacén!</p>
+          <button id="clearSearch" type="button" class="mt-5 rounded-full bg-neutral-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-neutral-700">Ver todo el catálogo</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CTA ===================== -->
+    <section class="px-4 pb-16 sm:px-6">
+      <div class="mx-auto flex max-w-7xl flex-col items-start gap-5 rounded-3xl bg-emerald-600 p-7 text-white sm:p-10 md:flex-row md:items-center md:justify-between">
+        <div>
+          <h3 class="font-display text-2xl font-bold sm:text-3xl">¿Buscas un modelo o talla en específico?</h3>
+          <p class="mt-2 max-w-xl text-emerald-50">Escríbenos y te lo conseguimos. Recibimos pedidos especiales todas las semanas.</p>
+        </div>
+        <a id="ctaWhatsapp" href="#" target="_blank" rel="noopener" class="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-6 py-3.5 font-bold text-emerald-700 transition hover:bg-emerald-50 active:scale-[.98]">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3ZM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8Zm0-21.6A11.8 11.8 0 0 0 1.8 17.9L.2 23.8l6-1.6A11.8 11.8 0 1 0 12 .2Z"/></svg>
+          Hablar con un vendedor
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer id="contacto" class="border-t border-neutral-200 bg-white">
+    <div class="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-3">
+      <div>
+        <a href="#inicio" class="flex items-center gap-2">
+          <span class="grid h-9 w-9 place-items-center rounded-xl bg-neutral-900 font-display text-sm font-bold text-white">UK</span>
+          <span class="font-display text-lg font-bold tracking-tight">URBAN KICKS<span class="text-emerald-600"> RD</span></span>
+        </a>
+        <p class="mt-3 max-w-xs text-sm text-neutral-500">Tenis y ropa urbana en Santo Domingo. Envíos a todo el país.</p>
+        <div class="mt-5 flex gap-3">
+          <a id="footerInstagram" href="#" target="_blank" rel="noopener" aria-label="Instagram"
+            class="grid h-11 w-11 place-items-center rounded-full bg-neutral-100 text-neutral-700 transition hover:bg-neutral-900 hover:text-white">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+          </a>
+          <a id="footerWhatsapp" href="https://wa.me/18292885406" target="_blank" rel="noopener" aria-label="WhatsApp"
+            class="grid h-11 w-11 place-items-center rounded-full bg-neutral-100 text-neutral-700 transition hover:bg-emerald-500 hover:text-white">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3ZM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8Zm0-21.6A11.8 11.8 0 0 0 1.8 17.9L.2 23.8l6-1.6A11.8 11.8 0 1 0 12 .2Z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="text-xs font-bold uppercase tracking-[.18em] text-neutral-400">Horario de atención</h4>
+        <ul class="mt-4 space-y-2 text-sm">
+          <li class="flex justify-between gap-4 border-b border-neutral-100 pb-2"><span class="text-neutral-500">Lunes – Viernes</span><span class="font-semibold">9:00 AM – 7:00 PM</span></li>
+          <li class="flex justify-between gap-4 border-b border-neutral-100 pb-2"><span class="text-neutral-500">Sábado</span><span class="font-semibold">9:00 AM – 7:00 PM</span></li>
+          <li class="flex justify-between gap-4"><span class="text-neutral-500">Domingo</span><span class="font-semibold">10:00 AM – 3:00 PM</span></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-xs font-bold uppercase tracking-[.18em] text-neutral-400">Contacto</h4>
+        <ul class="mt-4 space-y-3 text-sm">
+          <li class="flex items-start gap-2.5"><svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Santo Domingo, República Dominicana</span></li>
+          <li class="flex items-start gap-2.5"><svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7"/></svg><span>Envíos a todo el país</span></li>
+          <li><a id="footerWhatsappText" href="https://wa.me/18292885406" target="_blank" rel="noopener" class="font-semibold text-emerald-700 hover:underline">WhatsApp: +1 (829) 288-5406</a></li>
+          <li id="footerInstagramItem"><a id="footerInstagramText" href="#" target="_blank" rel="noopener" class="font-semibold hover:underline">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-neutral-100">
+      <p class="mx-auto max-w-7xl px-4 py-5 text-center text-xs text-neutral-400 sm:px-6">© <span id="year"></span> Urban Kicks RD. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- ===================== CART DRAWER ===================== -->
+  <div id="cartOverlay" class="overlay pointer-events-none fixed inset-0 z-50 bg-neutral-950/50 opacity-0 backdrop-blur-[2px]"></div>
+
+  <aside id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true"
+    class="drawer fixed inset-y-0 right-0 z-50 flex w-full max-w-md translate-x-full flex-col bg-white shadow-2xl">
+    <div class="flex items-center justify-between border-b border-neutral-200 px-5 py-4">
+      <div>
+        <h2 id="cartTitle" class="font-display text-xl font-bold">Tu carrito</h2>
+        <p id="cartSubtitle" class="text-xs text-neutral-500">0 productos</p>
+      </div>
+      <button id="closeCart" type="button" aria-label="Cerrar carrito" class="grid h-10 w-10 place-items-center rounded-full bg-neutral-100 transition hover:bg-neutral-200">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div id="cartItems" class="flex-1 space-y-3 overflow-y-auto px-5 py-4"></div>
+
+    <div id="cartEmpty" class="hidden flex-1 flex-col items-center justify-center px-8 text-center">
+      <span class="grid h-16 w-16 place-items-center rounded-2xl bg-neutral-100 text-neutral-400">
+        <svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      </span>
+      <p class="mt-4 font-display text-lg font-bold">Tu carrito está vacío</p>
+      <p class="mt-1 text-sm text-neutral-500">Agrega tus tenis favoritos y pide en un toque por WhatsApp.</p>
+      <button id="emptyGoShop" type="button" class="mt-5 rounded-full bg-neutral-900 px-6 py-3 text-sm font-semibold text-white hover:bg-neutral-700">Ver catálogo</button>
+    </div>
+
+    <div id="cartFooter" class="pb-safe border-t border-neutral-200 bg-neutral-50 px-5 pt-4">
+      <div class="flex items-center justify-between text-sm text-neutral-500">
+        <span>Envío</span><span>Se coordina por WhatsApp</span>
+      </div>
+      <div class="mt-2 flex items-end justify-between">
+        <span class="font-semibold">Subtotal</span>
+        <span id="cartSubtotal" class="font-display text-2xl font-bold">RD$0</span>
+      </div>
+      <a id="whatsappOrder" href="#" target="_blank" rel="noopener"
+        class="mt-4 flex w-full items-center justify-center gap-2.5 rounded-full bg-emerald-500 px-6 py-4 text-base font-bold text-white shadow-lg shadow-emerald-500/25 transition hover:bg-emerald-600 active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-50">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3ZM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8Zm0-21.6A11.8 11.8 0 0 0 1.8 17.9L.2 23.8l6-1.6A11.8 11.8 0 1 0 12 .2Z"/></svg>
+        Pedir por WhatsApp
+      </a>
+      <button id="clearCart" type="button" class="mt-2 w-full py-2 text-xs font-semibold text-neutral-500 hover:text-red-600">Vaciar carrito</button>
+    </div>
+  </aside>
+
+  <!-- Toast -->
+  <div id="toast" role="status" aria-live="polite"
+    style="bottom:calc(1.25rem + env(safe-area-inset-bottom,0px))" class="pointer-events-none fixed left-1/2 z-[60] flex -translate-x-1/2 translate-y-24 items-center gap-2 rounded-full bg-neutral-900 px-5 py-3 text-sm font-semibold text-white opacity-0 shadow-xl transition-all duration-300">
+    <span class="grid h-5 w-5 place-items-center rounded-full bg-emerald-500">
+      <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
+    </span>
+    <span id="toastText">Agregado al carrito</span>
+  </div>
+
+  <script>
+    /* ================================================================
+       CONFIGURACIÓN — edita aquí
+       ================================================================ */
+    const WHATSAPP_NUMBER = "18292885406";        // Número de WhatsApp (código país + número, sin + ni espacios)
+    const INSTAGRAM_URL   = "";                    // Ej: "https://instagram.com/tu_usuario" (vacío = se oculta)
+    const INSTAGRAM_USER  = "";                    // Ej: "@tu_usuario"
+    const STORE_NAME      = "Urban Kicks RD";
+    const STORAGE_KEY     = "urbankicksrd_cart_v1";
+
+    const img = (id, w = 800) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=75`;
+
+    const SHOE_SIZES  = ["7", "8", "9", "10", "11"];
+    const CLOTH_SIZES = ["S", "M", "L", "XL"];
+
+    /* ================================================================
+       PRODUCTOS
+       ================================================================ */
+    const PRODUCTS = [
+      { id: "p1",  name: "Air Runner Rojo",        category: "Tenis",      price: 6500, oldPrice: 7800, badge: "Oferta",  sizes: SHOE_SIZES,  image: img("1542291026-7eec264c27ff") },
+      { id: "p2",  name: "Street Classic Blanco",  category: "Tenis",      price: 4500,                badge: "Top ventas", sizes: SHOE_SIZES, image: img("1600185365483-26d7a4cc7519") },
+      { id: "p3",  name: "Retro Court Edition",    category: "Tenis",      price: 5800,                badge: "Nuevo",   sizes: SHOE_SIZES,  image: img("1595950653106-6c9ebd614d3a") },
+      { id: "p4",  name: "Urban Pack Multicolor",  category: "Tenis",      price: 7200,                                  sizes: SHOE_SIZES,  image: img("1549298916-b41d501d3772") },
+      { id: "p5",  name: "Low Top Essential",      category: "Tenis",      price: 3900,                                  sizes: SHOE_SIZES,  image: img("1606107557195-0e29a4b5b4aa") },
+      { id: "p6",  name: "Hoodie Oversize Negro",  category: "Ropa",       price: 2800,                badge: "Nuevo",   sizes: CLOTH_SIZES, image: img("1556821840-3a63f95609a7") },
+      { id: "p7",  name: "Hoodie Essential Beige", category: "Ropa",       price: 2600,                                  sizes: CLOTH_SIZES, image: img("1620799140408-edc6dcb6d633") },
+      { id: "p8",  name: "T-Shirt Basic Blanca",   category: "Ropa",       price: 1200,                                  sizes: CLOTH_SIZES, image: img("1521572163474-6864f9cf17ab") },
+      { id: "p9",  name: "T-Shirt Graphic Street", category: "Ropa",       price: 1500, oldPrice: 1900, badge: "Oferta", sizes: CLOTH_SIZES, image: img("1576566588028-4147f3842f27") },
+      { id: "p10", name: "Gorra Snapback Negra",   category: "Accesorios", price: 1100,                                  sizes: ["Única"],   image: img("1588850561407-ed78c282e89b") },
+      { id: "p11", name: "Gorra Dad Hat Classic",  category: "Accesorios", price: 950,                 badge: "Top ventas", sizes: ["Única"], image: img("1521369909029-2afed882baee") },
+      { id: "p12", name: "Mochila Urban Daily",    category: "Accesorios", price: 2400,                                  sizes: ["Única"],   image: img("1553062407-98eeb64c6a62") },
+    ];
+
+    const CATEGORIES = ["Todos", "Tenis", "Ropa", "Accesorios"];
+
+    /* ================================================================
+       UTILIDADES
+       ================================================================ */
+    const $ = (sel) => document.querySelector(sel);
+    const formatRD = (n) => "RD$" + Number(n).toLocaleString("en-US");
+    const escapeHTML = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const normalize = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+    const waLink = (text) => `https://wa.me/${WHATSAPP_NUMBER}${text ? "?text=" + encodeURIComponent(text) : ""}`;
+
+    // Imagen de respaldo si Unsplash no carga
+    function fallbackImage(el, label) {
+      el.onerror = null;
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#f5f5f5'/><stop offset='1' stop-color='#d1fae5'/></linearGradient></defs><rect width='600' height='600' fill='url(#g)'/><text x='50%' y='50%' font-family='Arial' font-size='34' font-weight='700' fill='#171717' text-anchor='middle'>${label.replace(/[<&'"]/g, "")}</text></svg>`;
+      el.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    /* ================================================================
+       ESTADO
+       ================================================================ */
+    let activeCategory = "Todos";
+    let searchTerm = "";
+    const selectedSizes = {}; // { productId: size }
+    let cart = loadCart();
+
+    function loadCart() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch { return []; }
+    }
+    function saveCart() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cart)); } catch {}
+    }
+
+    // Tallas únicas vienen preseleccionadas
+    PRODUCTS.forEach((p) => { if (p.sizes.length === 1) selectedSizes[p.id] = p.sizes[0]; });
+
+    /* ================================================================
+       FILTROS
+       ================================================================ */
+    function renderFilters() {
+      $("#filters").innerHTML = CATEGORIES.map((cat) => {
+        const active = cat === activeCategory;
+        const count = cat === "Todos" ? PRODUCTS.length : PRODUCTS.filter((p) => p.category === cat).length;
+        return `<button type="button" role="tab" aria-selected="${active}" data-cat="${cat}"
+          class="shrink-0 rounded-full px-5 py-2.5 text-sm font-semibold transition active:scale-95 ${active
+            ? "bg-neutral-900 text-white shadow-md"
+            : "bg-white text-neutral-700 ring-1 ring-neutral-200 hover:ring-neutral-400"}">
+          ${cat} <span class="ml-1 text-xs ${active ? "text-neutral-400" : "text-neutral-400"}">${count}</span>
+        </button>`;
+      }).join("");
+    }
+
+    $("#filters").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-cat]");
+      if (!btn) return;
+      activeCategory = btn.dataset.cat;
+      renderFilters();
+      renderProducts();
+    });
+
+    /* ================================================================
+       PRODUCTOS
+       ================================================================ */
+    function getFiltered() {
+      const q = normalize(searchTerm.trim());
+      return PRODUCTS.filter((p) => {
+        const byCat = activeCategory === "Todos" || p.category === activeCategory;
+        const bySearch = !q || normalize(`${p.name} ${p.category}`).includes(q);
+        return byCat && bySearch;
+      });
+    }
+
+    function badgeClass(b) {
+      if (b === "Oferta") return "bg-red-500 text-white";
+      if (b === "Nuevo") return "bg-emerald-500 text-white";
+      return "bg-neutral-900 text-white";
+    }
+
+    function renderProducts() {
+      const list = getFiltered();
+      $("#resultsCount").textContent = `${list.length} producto${list.length === 1 ? "" : "s"}`;
+      $("#emptyState").classList.toggle("hidden", list.length > 0);
+      $("#emptyState").classList.toggle("flex", list.length === 0);
+
+      $("#productGrid").innerHTML = list.map((p) => {
+        const sel = selectedSizes[p.id];
+        const single = p.sizes.length === 1;
+        return `
+        <article class="group flex flex-col overflow-hidden rounded-2xl bg-white shadow-soft ring-1 ring-neutral-200/60 sm:rounded-3xl" data-product="${p.id}">
+          <div class="relative aspect-square overflow-hidden bg-neutral-100">
+            <img src="${p.image}" alt="${escapeHTML(p.name)}" loading="lazy" decoding="async"
+                 class="card-img h-full w-full object-cover"
+                 onerror="fallbackImage(this, '${escapeHTML(p.name)}')" />
+            ${p.badge ? `<span class="absolute left-2.5 top-2.5 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide sm:text-[11px] ${badgeClass(p.badge)}">${p.badge}</span>` : ""}
+          </div>
+
+          <div class="flex flex-1 flex-col p-3 sm:p-4">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-neutral-400">${p.category}</p>
+            <h3 class="mt-0.5 line-clamp-2 text-sm font-bold leading-snug sm:text-base">${escapeHTML(p.name)}</h3>
+            <div class="mt-1.5 flex flex-wrap items-baseline gap-x-2">
+              <span class="font-display text-lg font-bold sm:text-xl">${formatRD(p.price)}</span>
+              ${p.oldPrice ? `<span class="text-xs text-neutral-400 line-through">${formatRD(p.oldPrice)}</span>` : ""}
+            </div>
+
+            <div class="mt-3">
+              <p class="mb-1.5 text-[11px] font-semibold text-neutral-500">${single ? "Talla" : "Elige tu talla"}</p>
+              <div class="size-group flex flex-wrap gap-1.5" role="radiogroup" aria-label="Talla de ${escapeHTML(p.name)}">
+                ${p.sizes.map((s) => {
+                  const on = sel === s;
+                  return `<button type="button" role="radio" aria-checked="${on}" data-size="${s}" data-id="${p.id}"
+                    class="min-w-[2.25rem] rounded-lg px-2 py-1.5 text-xs font-bold transition ${on
+                      ? "bg-neutral-900 text-white ring-1 ring-neutral-900"
+                      : "bg-white text-neutral-700 ring-1 ring-neutral-200 hover:ring-neutral-900"}">${s}</button>`;
+                }).join("")}
+              </div>
+              <p class="size-error mt-1.5 hidden text-[11px] font-semibold text-red-600">Selecciona una talla</p>
+            </div>
+
+            <div class="flex-1"></div>
+            <button type="button" data-add="${p.id}"
+              class="mt-3 flex w-full items-center justify-center gap-1.5 rounded-full bg-emerald-500 px-3 py-2.5 text-xs font-bold text-white transition hover:bg-emerald-600 active:scale-[.97] sm:mt-4 sm:py-3 sm:text-sm">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              Agregar al carrito
+            </button>
+          </div>
+        </article>`;
+      }).join("");
+    }
+
+    $("#productGrid").addEventListener("click", (e) => {
+      const sizeBtn = e.target.closest("[data-size]");
+      if (sizeBtn) {
+        selectedSizes[sizeBtn.dataset.id] = sizeBtn.dataset.size;
+        const card = sizeBtn.closest("[data-product]");
+        card.querySelectorAll("[data-size]").forEach((b) => {
+          const on = b === sizeBtn;
+          b.setAttribute("aria-checked", on);
+          b.className = `min-w-[2.25rem] rounded-lg px-2 py-1.5 text-xs font-bold transition ${on
+            ? "bg-neutral-900 text-white ring-1 ring-neutral-900"
+            : "bg-white text-neutral-700 ring-1 ring-neutral-200 hover:ring-neutral-900"}`;
+        });
+        card.querySelector(".size-error").classList.add("hidden");
+        return;
+      }
+
+      const addBtn = e.target.closest("[data-add]");
+      if (addBtn) {
+        const id = addBtn.dataset.add;
+        const card = addBtn.closest("[data-product]");
+        const size = selectedSizes[id];
+        if (!size) {
+          const group = card.querySelector(".size-group");
+          card.querySelector(".size-error").classList.remove("hidden");
+          group.classList.remove("animate-shake");
+          void group.offsetWidth;
+          group.classList.add("animate-shake");
+          return;
+        }
+        addToCart(id, size);
+        const original = addBtn.innerHTML;
+        addBtn.innerHTML = `<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg> ¡Agregado!`;
+        addBtn.classList.replace("bg-emerald-500", "bg-neutral-900");
+        setTimeout(() => { addBtn.innerHTML = original; addBtn.classList.replace("bg-neutral-900", "bg-emerald-500"); }, 1100);
+      }
+    });
+
+    /* ================================================================
+       BÚSQUEDA EN TIEMPO REAL (sincroniza móvil y escritorio)
+       ================================================================ */
+    document.querySelectorAll(".search-input").forEach((input) => {
+      input.addEventListener("input", (e) => {
+        searchTerm = e.target.value;
+        document.querySelectorAll(".search-input").forEach((o) => { if (o !== e.target) o.value = searchTerm; });
+        renderProducts();
+      });
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          e.target.blur();
+          document.getElementById("catalogo").scrollIntoView({ behavior: "smooth" });
+        }
+      });
+    });
+
+    $("#clearSearch").addEventListener("click", () => {
+      searchTerm = "";
+      activeCategory = "Todos";
+      document.querySelectorAll(".search-input").forEach((o) => (o.value = ""));
+      renderFilters();
+      renderProducts();
+    });
+
+    /* ================================================================
+       CARRITO
+       ================================================================ */
+    function addToCart(id, size) {
+      const existing = cart.find((i) => i.id === id && i.size === size);
+      if (existing) existing.qty += 1;
+      else cart.push({ id, size, qty: 1 });
+      saveCart();
+      renderCart();
+      const p = PRODUCTS.find((x) => x.id === id);
+      showToast(`${p.name} (${size}) agregado`);
+      const badge = $("#cartCount");
+      badge.classList.remove("animate-pop"); void badge.offsetWidth; badge.classList.add("animate-pop");
+    }
+
+    function updateQty(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) cart.splice(index, 1);
+      saveCart();
+      renderCart();
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      saveCart();
+      renderCart();
+    }
+
+    function cartDetails() {
+      return cart
+        .map((i) => ({ ...i, product: PRODUCTS.find((p) => p.id === i.id) }))
+        .filter((i) => i.product);
+    }
+
+    function renderCart() {
+      const items = cartDetails();
+      const totalQty = items.reduce((s, i) => s + i.qty, 0);
+      const subtotal = items.reduce((s, i) => s + i.qty * i.product.price, 0);
+
+      const countEl = $("#cartCount");
+      countEl.textContent = totalQty > 99 ? "99+" : totalQty;
+      countEl.classList.toggle("hidden", totalQty === 0);
+      $("#cartBtn").setAttribute("aria-label", `Abrir carrito (${totalQty} productos)`);
+
+      $("#cartSubtitle").textContent = `${totalQty} producto${totalQty === 1 ? "" : "s"}`;
+      $("#cartSubtotal").textContent = formatRD(subtotal);
+      $("#whatsappOrder").href = items.length ? waLink(buildWhatsAppMessage()) : "#";
+
+      const empty = items.length === 0;
+      $("#cartEmpty").classList.toggle("hidden", !empty);
+      $("#cartEmpty").classList.toggle("flex", empty);
+      $("#cartItems").classList.toggle("hidden", empty);
+      $("#cartFooter").classList.toggle("hidden", empty);
+
+      $("#cartItems").innerHTML = items.map((i, idx) => `
+        <div class="flex gap-3 rounded-2xl bg-white p-2.5 ring-1 ring-neutral-200">
+          <img src="${i.product.image.replace("w=800", "w=200")}" alt="${escapeHTML(i.product.name)}"
+               class="h-20 w-20 shrink-0 rounded-xl bg-neutral-100 object-cover"
+               onerror="fallbackImage(this, '${escapeHTML(i.product.name)}')" />
+          <div class="flex min-w-0 flex-1 flex-col">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <p class="truncate text-sm font-bold">${escapeHTML(i.product.name)}</p>
+                <p class="text-xs text-neutral-500">Talla: <span class="font-semibold text-neutral-700">${escapeHTML(i.size)}</span></p>
+              </div>
+              <button type="button" data-remove="${idx}" aria-label="Eliminar ${escapeHTML(i.product.name)}"
+                class="grid h-8 w-8 shrink-0 place-items-center rounded-full text-neutral-400 transition hover:bg-red-50 hover:text-red-600">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+              </button>
+            </div>
+            <div class="mt-auto flex items-center justify-between pt-2">
+              <div class="flex items-center rounded-full bg-neutral-100">
+                <button type="button" data-dec="${idx}" aria-label="Disminuir cantidad" class="grid h-8 w-8 place-items-center rounded-full text-lg font-bold transition hover:bg-neutral-200">−</button>
+                <span class="w-7 text-center text-sm font-bold" aria-live="polite">${i.qty}</span>
+                <button type="button" data-inc="${idx}" aria-label="Aumentar cantidad" class="grid h-8 w-8 place-items-center rounded-full text-lg font-bold transition hover:bg-neutral-200">+</button>
+              </div>
+              <span class="font-display text-base font-bold">${formatRD(i.qty * i.product.price)}</span>
+            </div>
+          </div>
+        </div>`).join("");
+    }
+
+    $("#cartItems").addEventListener("click", (e) => {
+      const inc = e.target.closest("[data-inc]");
+      const dec = e.target.closest("[data-dec]");
+      const rem = e.target.closest("[data-remove]");
+      if (inc) updateQty(+inc.dataset.inc, 1);
+      else if (dec) updateQty(+dec.dataset.dec, -1);
+      else if (rem) removeItem(+rem.dataset.remove);
+    });
+
+    // Confirmación en dos toques (sin confirm(), que algunos navegadores bloquean)
+    let clearArmed = false, clearTimer;
+    $("#clearCart").addEventListener("click", (e) => {
+      const btn = e.currentTarget;
+      if (!clearArmed) {
+        clearArmed = true;
+        btn.textContent = "¿Seguro? Toca otra vez para vaciar";
+        btn.classList.add("text-red-600");
+        clearTimer = setTimeout(() => { clearArmed = false; btn.textContent = "Vaciar carrito"; btn.classList.remove("text-red-600"); }, 3000);
+        return;
+      }
+      clearTimeout(clearTimer);
+      clearArmed = false;
+      btn.textContent = "Vaciar carrito";
+      btn.classList.remove("text-red-600");
+      cart = []; saveCart(); renderCart();
+    });
+
+    /* ---------- Drawer abrir / cerrar ---------- */
+    const drawer = $("#cartDrawer");
+    const overlay = $("#cartOverlay");
+    let lastFocus = null;
+
+    function openCart() {
+      lastFocus = document.activeElement;
+      drawer.classList.remove("translate-x-full");
+      drawer.setAttribute("aria-hidden", "false");
+      overlay.classList.remove("opacity-0", "pointer-events-none");
+      document.body.style.overflow = "hidden";
+      setTimeout(() => $("#closeCart").focus(), 50);
+    }
+    function closeCart() {
+      drawer.classList.add("translate-x-full");
+      drawer.setAttribute("aria-hidden", "true");
+      overlay.classList.add("opacity-0", "pointer-events-none");
+      document.body.style.overflow = "";
+      if (lastFocus) lastFocus.focus();
+    }
+
+    $("#cartBtn").addEventListener("click", openCart);
+    $("#closeCart").addEventListener("click", closeCart);
+    overlay.addEventListener("click", closeCart);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !drawer.classList.contains("translate-x-full")) closeCart(); });
+    $("#emptyGoShop").addEventListener("click", () => { closeCart(); document.getElementById("catalogo").scrollIntoView({ behavior: "smooth" }); });
+
+    /* ================================================================
+       PEDIDO POR WHATSAPP
+       ================================================================ */
+    function buildWhatsAppMessage() {
+      const items = cartDetails();
+      const total = items.reduce((s, i) => s + i.qty * i.product.price, 0);
+      const lines = items.map((i, n) =>
+        `${n + 1}. *${i.product.name}*\n   Talla: ${i.size} | Cant: ${i.qty} | ${formatRD(i.product.price)} c/u\n   Subtotal: ${formatRD(i.qty * i.product.price)}`
+      );
+      return [
+        `¡Hola ${STORE_NAME}! 👋 Quiero hacer este pedido:`,
+        ``,
+        `🛒 *DETALLE DEL PEDIDO*`,
+        ...lines,
+        ``,
+        `━━━━━━━━━━━━━━`,
+        `💰 *TOTAL: ${formatRD(total)}*`,
+        `━━━━━━━━━━━━━━`,
+        ``,
+        `📍 Nombre:`,
+        `📍 Dirección / Provincia:`,
+        `💳 Forma de pago:`,
+        ``,
+        `¡Gracias!`,
+      ].join("\n");
+    }
+
+    // El botón es un enlace real: su href se actualiza cada vez que cambia el carrito
+    $("#whatsappOrder").addEventListener("click", (e) => {
+      if (!cart.length) e.preventDefault();
+    });
+
+    /* ================================================================
+       TOAST
+       ================================================================ */
+    let toastTimer;
+    function showToast(text) {
+      const t = $("#toast");
+      $("#toastText").textContent = text;
+      t.classList.remove("translate-y-24", "opacity-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add("translate-y-24", "opacity-0"), 2000);
+    }
+
+    /* ================================================================
+       INIT
+       ================================================================ */
+    $("#year").textContent = new Date().getFullYear();
+    ["#footerWhatsapp", "#footerWhatsappText"].forEach((s) => ($(s).href = waLink()));
+    $("#heroWhatsapp").href = waLink(`¡Hola ${STORE_NAME}! Quiero información sobre sus productos.`);
+    $("#ctaWhatsapp").href = waLink(`¡Hola ${STORE_NAME}! Estoy buscando un modelo/talla en específico.`);
+    if (INSTAGRAM_URL) {
+      $("#footerInstagram").href = INSTAGRAM_URL;
+      $("#footerInstagramText").href = INSTAGRAM_URL;
+      $("#footerInstagramText").textContent = "Instagram: " + (INSTAGRAM_USER || INSTAGRAM_URL.replace(/^https?:\/\/(www\.)?instagram\.com\//, "@").replace(/\/$/, ""));
+    } else {
+      $("#footerInstagram").remove();
+      $("#footerInstagramItem").remove();
+    }
+
+    renderFilters();
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
